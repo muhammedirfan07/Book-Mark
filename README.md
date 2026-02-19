@@ -1,3 +1,87 @@
+# Smart Bookmark App
+
+A simple real-time bookmark manager built with Next.js (App Router), Supabase, and Tailwind CSS.
+
+## 🚀 Live Demo
+
+🔗 Live URL: https://your-vercel-url.vercel.app  
+🔗 GitHub Repository: https://github.com/your-username/your-repo
+
+---
+
+## 🛠 Tech Stack
+
+- Next.js 14 (App Router)
+- Supabase (Auth, Database, Realtime)
+- Google OAuth (Supabase Auth)
+- Tailwind CSS
+- Vercel (Deployment)
+
+---
+
+## ✨ Features
+
+- ✅ Google Login (OAuth only, no email/password)
+- ✅ Add bookmarks (URL + title)
+- ✅ Bookmarks are private per user
+- ✅ Real-time updates (syncs across multiple tabs instantly)
+- ✅ Delete your own bookmarks
+- ✅ Fully deployed on Vercel
+
+---
+
+## 🏗 Architecture Overview
+
+### Frontend
+- Built using Next.js App Router
+- Client components for real-time updates
+- Supabase client for authentication and database access
+- Tailwind CSS for styling
+
+### Backend
+- Supabase PostgreSQL database
+- Row Level Security (RLS) for user-specific data protection
+- Supabase Realtime for live updates
+
+---
+
+## 🔐 Authentication
+
+Authentication is handled using Supabase Google OAuth provider.
+
+Flow:
+1. User clicks "Sign in with Google"
+2. Supabase handles OAuth redirect
+3. User session is stored securely
+4. Session is checked on each page load
+
+---
+
+## 🗄 Database Structure
+
+Table: `bookmarks`
+
+| Column     | Type        |
+|------------|------------|
+| id         | uuid (PK)  |
+| title      | text       |
+| url        | text       |
+| user_id    | uuid       |
+| created_at | timestamp  |
+
+### Row Level Security (RLS)
+
+Policies ensure:
+- Users can only SELECT their own bookmarks
+- Users can only INSERT their own bookmarks
+- Users can only DELETE their own bookmarks
+
+Example policy logic:
+
+```sql
+auth.uid() = user_id
+
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
